@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kalkulator Digit Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed,
+        #ec4899
+    );
+}
+
+.card{
+    width:100%;
+    max-width:450px;
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    box-shadow:
+    0 25px 50px rgba(0,0,0,.25);
+}
+
+.logo{
+    width:80px;
+    height:80px;
+
+    margin:auto;
+    margin-bottom:20px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.2);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:38px;
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:10px;
+    font-size:28px;
+}
+
+.desc{
+    text-align:center;
+    color:white;
+    opacity:.8;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:18px;
+
+    border:none;
+    outline:none;
+
+    border-radius:16px;
+
+    font-size:22px;
+    text-align:center;
+
+    background:white;
+    color:#111827;
+
+    transition:.3s;
+}
+
+input:focus{
+    transform:scale(1.02);
+}
+
+.proses{
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#e5e7eb;
+
+    min-height:30px;
+
+    font-size:18px;
+}
+
+.hasil-box{
+    margin-top:20px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+}
+
+.label{
+    color:#6b7280;
+    font-size:13px;
+    letter-spacing:3px;
+}
+
+.hasil{
+    margin-top:10px;
+
+    font-size:55px;
+    font-weight:800;
+
+    color:#4f46e5;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+
+    color:white;
+    opacity:.7;
+
+    font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">🧮</div>
+
+    <h2>Kalkulator Digit</h2>
+
+    <div class="desc">
+        Masukkan angka dan hasil akan dihitung otomatis
+    </div>
+
+    <input
+        type="text"
+        id="angka"
+        placeholder="Contoh: 878"
+        oninput="hitung()">
+
+    <div class="proses" id="proses"></div>
+
+    <div class="hasil-box">
+        <div class="label">HASIL</div>
+        <div class="hasil" id="hasil">0</div>
+    </div>
+
+    <div class="footer">
+        Premium Auto Calculator
+    </div>
+
+</div>
+
+<script>
+
+function hitung(){
+
+    let angka = document.getElementById("angka").value;
+
+    let digit = angka.replace(/\D/g,'').split('');
+
+    let total = digit.reduce(
+        (sum,n) => sum + Number(n),
+        0
+    );
+
+    document.getElementById("proses").innerHTML =
+        digit.join(" + ");
+
+    document.getElementById("hasil").innerHTML =
+        total || 0;
+}
+
+</script>
+
+</body>
+</html>
